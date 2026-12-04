@@ -23,6 +23,7 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   title={paper.title}
   description="Project page for the CVMP 2026 paper: a learned temporal denoiser for path-traced image sequences that predicts blending weights from pre-filtered frame differences."
   path="/research/cvmp2026/"
+  image="/figures/cvmp2026/og.jpg"
 >
   <div class="wrap page">
     <header class="head">
@@ -148,6 +149,11 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
       <h2>BibTeX</h2>
       <pre><code>{bibtex}</code></pre>
     </section>
+
+    <p class="rights">
+      T-Rex footage © 2026 Dmitri Ginzburg, licensed under{" "}
+      <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">CC BY-NC 4.0</a>.
+    </p>
   </div>
 </BaseLayout>
 
@@ -303,6 +309,11 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
 
   .labels.two.wide-gap {
     column-gap: 2.2%;
+  }
+
+  .rights {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
   }
 
   figcaption {
