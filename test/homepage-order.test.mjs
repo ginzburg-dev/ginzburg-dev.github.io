@@ -79,7 +79,7 @@ test("the projects overview does not show metric result callouts", async () => {
   assert.doesNotMatch(projects, /temporal PSNR|temporal MAE/);
 });
 
-test("the Research page does not duplicate the neural denoiser project", async () => {
+test("the Research page lists papers as cards linking to their own pages", async () => {
   const research = await readFile(
     new URL("../dist/research/index.html", import.meta.url),
     "utf8",
@@ -94,14 +94,32 @@ test("the Research page does not duplicate the neural denoiser project", async (
   );
   assert.doesNotMatch(research, /not yet publicly available|not described here/);
   assert.match(research, /Figure 1 from the paper/);
+  assert.match(research, /href="\/research\/cvmp2026\/"/);
+});
+
+test("the CVMP 2026 paper page carries the abstract and the DOI", async () => {
+  const page = await readFile(
+    new URL("../dist/research/cvmp2026/index.html", import.meta.url),
+    "utf8",
+  );
+
+  assert.match(page, /doi\.org\/10\.1145\/3828644\.3857006/);
   assert.match(
-    research,
+    page,
     /Monte Carlo rendering at limited sample counts leaves image sequences noisy/,
   );
-  assert.match(
-    research,
-    /Pre-filtered achieves the highest mean PSNR and temporal PSNR/,
+  assert.match(page, /Pre-filtered achieves the highest mean PSNR and temporal PSNR/);
+});
+
+test("home page and talks link straight to the CVMP 2026 paper page", async () => {
+  const home = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+  const talks = await readFile(
+    new URL("../dist/talks/index.html", import.meta.url),
+    "utf8",
   );
+
+  assert.match(home, /class="research-cover" href="\/research\/cvmp2026\/"/);
+  assert.match(talks, /href="\/research\/cvmp2026\/"/);
 });
 
 test("talks are published on their own page", async () => {

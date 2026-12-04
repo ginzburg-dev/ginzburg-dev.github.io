@@ -1,43 +1,47 @@
 ---
 import { Image } from "astro:assets";
 import PageLayout from "../../layouts/PageLayout.astro";
-import figure1 from "../../assets/research/cvmp-figure-1.png";
-import { paper } from "../../data/research";
+import { papers } from "../../data/research";
 ---
 
 <PageLayout
   title="Research"
   heading="Research"
-  description="Research on temporal denoising for rendered image sequences."
+  description="Research papers on temporal denoising for rendered image sequences."
   path="/research/"
 >
   <div class="wrap">
     <section class="block">
-      <h2>Paper</h2>
-      <article class="paper">
-        <h3>{paper.title}</h3>
-        <p class="status">
-          <span class="pill">{paper.status}</span>
-          <span class="venue">{paper.venue}</span>
-        </p>
-        <p class="more">
-          <a href="/research/cvmp2026/">Project page: paper, video, BibTeX</a>
-        </p>
-        <Image
-          class="figure"
-          src={figure1}
-          alt={paper.figureAlt}
-          widths={[720, 1200, 1800]}
-          sizes="(min-width: 80rem) 74ch, calc(100vw - 2rem)"
-          quality={90}
-        />
-        <div class="abstract">
-          <h4>Abstract</h4>
-          {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
-      </article>
+      <h2>Papers</h2>
+      <ul class="papers">
+        {
+          papers.map((p) => (
+            <li class="paper">
+              <a class="cover" href={p.href}>
+                <Image
+                  class="figure"
+                  src={p.figure}
+                  alt={p.figureAlt}
+                  widths={[720, 1200, 1800]}
+                  sizes="(min-width: 80rem) 74ch, calc(100vw - 2rem)"
+                  quality={90}
+                />
+              </a>
+              <h3>
+                <a href={p.href}>{p.title}</a>
+              </h3>
+              <p class="status">
+                <span class="pill">{p.status}</span>
+                <span class="venue">{p.venue}</span>
+              </p>
+              <p class="more">
+                <a href={p.href}>Paper, video, BibTeX →</a>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
     </section>
-
   </div>
 </PageLayout>
 
@@ -56,9 +60,27 @@ import { paper } from "../../data/research";
     margin-bottom: var(--space-4);
   }
 
+  .papers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-7);
+  }
+
   .paper h3 {
     font-size: var(--text-2xl);
     max-width: 30ch;
+    margin-top: var(--space-4);
+  }
+
+  .paper h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .paper h3 a:hover {
+    color: var(--accent);
   }
 
   .status {
@@ -88,32 +110,21 @@ import { paper } from "../../data/research";
     font-size: var(--text-sm);
   }
 
-  .figure {
+  .cover {
+    display: block;
+  }
+
+  .cover :global(.figure) {
     width: 100%;
     height: auto;
     display: block;
-    margin-block: var(--space-5);
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: white;
+    transition: border-color 0.12s ease;
   }
 
-  .abstract {
-    max-width: 68ch;
+  .cover:hover :global(.figure) {
+    border-color: var(--accent);
   }
-
-  .abstract h4 {
-    margin-bottom: var(--space-3);
-    font-size: var(--text-base);
-    font-weight: 650;
-  }
-
-  .abstract p {
-    color: var(--ink-muted);
-  }
-
-  .abstract p + p {
-    margin-top: var(--space-4);
-  }
-
 </style>

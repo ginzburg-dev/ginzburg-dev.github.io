@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import figure1 from "../../assets/research/cvmp-figure-1.png";
 import { paper } from "../../data/research";
 import { site } from "../../data/site";
 
@@ -42,7 +41,7 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
 
     <Image
       class="figure"
-      src={figure1}
+      src={paper.figure}
       alt={paper.figureAlt}
       widths={[720, 1200, 1800]}
       sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
@@ -51,24 +50,7 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
 
     <section class="text">
       <h2>Abstract</h2>
-      <p>
-        Temporal denoisers improve the stability of path-traced sequences by
-        reusing aligned observations from nearby frames, yet occlusions and
-        alignment errors can introduce incompatible pixels and produce
-        ghosting. We present a learned temporal denoiser that uses a frozen
-        spatial pre-filter to guide alignment and per-pixel temporal weighting.
-        The predicted weights blend the aligned noisy frames, and a
-        spatiotemporal refiner processes the result.
-      </p>
-      <p>
-        Frame-difference maps give the weight predictor explicit evidence of
-        mismatch after alignment. Computed from noisy frames, they also contain
-        variation from independent Monte Carlo samples, even at correctly
-        aligned pixels. We compute them from the filtered guides instead.
-        Across the six production sequences in our test set, this improves mean
-        PSNR by 0.686 dB and temporal PSNR by 0.582 dB over raw differences,
-        with gains in both metrics on every sequence.
-      </p>
+      {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
     </section>
 
     <section class="clips">

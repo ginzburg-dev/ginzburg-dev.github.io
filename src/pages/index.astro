@@ -223,9 +223,9 @@ const vision = [
     <section class="block">
       <h2>Research</h2>
       <span class="paper-kind">Research paper</span>
-      <p class="paper-title">{paper.title}</p>
+      <p class="paper-title"><a href={paper.href}>{paper.title}</a></p>
       <p class="line">{paper.venue} · {paper.status}</p>
-      <a class="research-cover" href="/research/">
+      <a class="research-cover" href={paper.href}>
         <Image
           src={paperFigure}
           alt={paper.figureAlt}

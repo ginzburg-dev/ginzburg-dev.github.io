@@ -10,7 +10,7 @@ export const talks: Talk[] = [
     title: "Pre-filtered Frame-Difference Features for Temporal Monte Carlo Denoising",
     venue: "Paper talk, CVMP 2026, European Conference on Visual Media Production, London (upcoming)",
     year: 2026,
-    project: "/research/",
+    project: "/research/cvmp2026/",
   },
   {
     title: "Guided Temporal Kernel Prediction for Denoising Image Sequences",
