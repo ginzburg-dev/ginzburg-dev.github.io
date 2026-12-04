@@ -8,15 +8,16 @@ interface Props {
   description: string;
   path?: string;
   image?: string;
+  socialTitle?: string;
 }
 
-const { title, description, path, image } = Astro.props;
+const { title, description, path, image, socialTitle } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <BaseHead title={title} description={description} path={path} image={image} />
+    <BaseHead title={title} description={description} path={path} image={image} socialTitle={socialTitle} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

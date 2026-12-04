@@ -10,9 +10,11 @@ interface Props {
   path?: string;
   /** Link-preview image (1200x630), site-relative, e.g. "/figures/x/og.jpg". */
   image?: string;
+  /** Link-preview title when it should differ from the tab title. */
+  socialTitle?: string;
 }
 
-const { title, description, path, image } = Astro.props;
+const { title, description, path, image, socialTitle } = Astro.props;
 
 const siteName = "Dmitri Ginzburg";
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
@@ -28,7 +30,7 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteName} />
-<meta property="og:title" content={fullTitle} />
+<meta property="og:title" content={socialTitle ?? fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 {

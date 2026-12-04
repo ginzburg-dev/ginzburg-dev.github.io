@@ -104,12 +104,17 @@ test("the CVMP 2026 paper page has the DOI, the three parts and BibTeX", async (
   );
 
   assert.match(page, /doi\.org\/10\.1145\/3828644\.3857006/);
-  const problem = page.indexOf(">The problem<");
+  const abstract = page.indexOf(">Abstract<");
   const method = page.indexOf(">Method<");
   const results = page.indexOf(">Results<");
-  assert.ok(problem > -1 && problem < method && method < results, "problem, method, results in order");
+  assert.ok(abstract > -1 && abstract < method && method < results, "abstract, method, results in order");
+  assert.doesNotMatch(page, />The problem</);
   assert.match(page, /Figure 1 from the paper/);
   assert.match(page, /@inproceedings\{ginzburg2026prefiltered/);
+  assert.match(
+    page,
+    /<meta property="og:title" content="Pre-filtered Frame-Difference Features for Temporal Monte Carlo Denoising">/,
+  );
 });
 
 test("home page and talks link straight to the CVMP 2026 paper page", async () => {
