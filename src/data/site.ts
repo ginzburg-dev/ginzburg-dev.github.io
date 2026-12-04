@@ -23,4 +23,4 @@ export const positioning = [
 ] as const;
 
 export const paperSentence =
-  "Author of the research paper “Pre-filtered Frame-Difference Features for Temporal Monte Carlo Denoising,” accepted for publication at CVMP 2026.";
+  "Author of the research paper “Pre-filtered Frame-Difference Features for Temporal Monte Carlo Denoising,” published at CVMP 2026.";

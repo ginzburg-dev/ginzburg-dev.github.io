@@ -21,7 +21,7 @@ export const papers: Paper[] = [
       "Pre-filtered Frame-Difference Features for Temporal Monte Carlo Denoising",
     venue:
       "CVMP 2026, European Conference on Visual Media Production, London, UK",
-    status: "Accepted for publication",
+    status: "Published",
     year: 2026,
     figure: cvmpFigure,
     figureAlt:
