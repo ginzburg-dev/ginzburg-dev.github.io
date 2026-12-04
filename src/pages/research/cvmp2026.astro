@@ -124,12 +124,22 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   .page {
     padding-block: var(--space-7) var(--space-8);
     display: grid;
+    /* minmax(0, 1fr): long BibTeX lines must scroll inside <pre>, not widen the page. */
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
   }
 
   .head {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
+  }
+
+  @media (max-width: 40rem) {
+    .page {
+      padding-block: var(--space-5) var(--space-7);
+      gap: var(--space-6);
+    }
   }
 
   h1 {
@@ -213,6 +223,7 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
 
   .clips {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }
 
@@ -240,12 +251,12 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   }
 
   .labels.four {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 2.1%;
   }
 
   .labels.two {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 3.1%;
   }
 
@@ -260,6 +271,11 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   @media (max-width: 30rem) {
     .labels {
       font-size: var(--text-xs);
+      line-height: 1.3;
+    }
+
+    .links {
+      gap: var(--space-3);
     }
   }
 </style>
