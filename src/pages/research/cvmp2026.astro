@@ -1,0 +1,257 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import figure1 from "../../assets/research/cvmp-figure-1.png";
+import { paper } from "../../data/research";
+
+const doi = "https://doi.org/10.1145/3828644.3857006";
+
+const bibtex = `@inproceedings{ginzburg2026prefiltered,
+  author    = {Ginzburg, Dmitri},
+  title     = {Pre-filtered Frame-Difference Features for Temporal {Monte Carlo} Denoising},
+  booktitle = {Proceedings of the 23rd ACM SIGGRAPH European Conference on Visual Media Production},
+  series    = {CVMP '26},
+  year      = {2026},
+  address   = {London, United Kingdom},
+  publisher = {ACM},
+  doi       = {10.1145/3828644.3857006}
+}`;
+---
+
+<BaseLayout
+  title={paper.title}
+  description="Project page for the CVMP 2026 paper: a learned temporal denoiser for path-traced image sequences that predicts blending weights from pre-filtered frame differences."
+  path="/research/cvmp2026/"
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="eyebrow">CVMP 2026 · London · 8–9 December 2026</p>
+      <h1>{paper.title}</h1>
+      <p class="author">Dmitri Ginzburg</p>
+      <p class="venue">
+        23rd ACM SIGGRAPH European Conference on Visual Media Production
+      </p>
+      <p class="links">
+        <a class="button" href={doi}>Paper (ACM Digital Library)</a>
+        <a href="#bibtex">BibTeX</a>
+      </p>
+    </header>
+
+    <Image
+      class="figure"
+      src={figure1}
+      alt={paper.figureAlt}
+      widths={[720, 1200, 1800]}
+      sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
+      quality={90}
+    />
+
+    <section class="text">
+      <h2>Abstract</h2>
+      <p>
+        Temporal denoisers improve the stability of path-traced sequences by
+        reusing aligned observations from nearby frames, yet occlusions and
+        alignment errors can introduce incompatible pixels and produce
+        ghosting. We present a learned temporal denoiser that uses a frozen
+        spatial pre-filter to guide alignment and per-pixel temporal weighting.
+        The predicted weights blend the aligned noisy frames, and a
+        spatiotemporal refiner processes the result.
+      </p>
+      <p>
+        Frame-difference maps give the weight predictor explicit evidence of
+        mismatch after alignment. Computed from noisy frames, they also contain
+        variation from independent Monte Carlo samples, even at correctly
+        aligned pixels. We compute them from the filtered guides instead.
+        Across the six production sequences in our test set, this improves mean
+        PSNR by 0.686 dB and temporal PSNR by 0.582 dB over raw differences,
+        with gains in both metrics on every sequence.
+      </p>
+    </section>
+
+    <section class="clips">
+      <h2>Video</h2>
+
+      <figure>
+        <div class="labels four" aria-hidden="true">
+          <span>Noisy input</span>
+          <span>Intel OIDN</span>
+          <span>NVIDIA OptiX</span>
+          <span>Ours</span>
+        </div>
+        <video
+          src="/figures/cvmp2026/trex.mp4"
+          poster="/figures/cvmp2026/trex.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          aria-label="Four synchronised crops of a path-traced T-Rex head: noisy input, Intel OIDN, NVIDIA OptiX and our method."
+        ></video>
+        <figcaption>
+          T-Rex, 16 spp. In this clip all three denoisers also receive albedo
+          and normals, and along the silhouette our result is blended with our
+          single-frame model.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="labels two" aria-hidden="true">
+          <span>Intel OIDN</span>
+          <span>Ours</span>
+        </div>
+        <video
+          src="/figures/cvmp2026/marble.mp4"
+          poster="/figures/cvmp2026/marble.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          aria-label="Two synchronised crops of a marble bust: Intel OIDN on the left, our method on the right."
+        ></video>
+        <figcaption>Marble scene from the supplementary material.</figcaption>
+      </figure>
+    </section>
+
+    <section class="text" id="bibtex">
+      <h2>BibTeX</h2>
+      <pre><code>{bibtex}</code></pre>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-block: var(--space-7) var(--space-8);
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  h1 {
+    font-size: var(--text-3xl);
+    max-width: 28ch;
+  }
+
+  .author {
+    font-size: var(--text-xl);
+    font-weight: 600;
+  }
+
+  .venue {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-5);
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .button {
+    padding: 0.55em 1em;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    background: var(--accent-hover);
+    color: var(--paper);
+  }
+
+  .figure {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: white;
+  }
+
+  h2 {
+    font-size: var(--text-sm);
+    font-weight: 650;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: var(--space-4);
+  }
+
+  .text {
+    max-width: 74ch;
+  }
+
+  .text p {
+    color: var(--ink-muted);
+  }
+
+  .text p + p {
+    margin-top: var(--space-4);
+  }
+
+  .clips {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .clips h2 {
+    margin-bottom: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  video {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  /* Column gaps match the gutters baked into each clip. */
+  .labels {
+    display: grid;
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 650;
+    text-align: center;
+  }
+
+  .labels.four {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 2.1%;
+  }
+
+  .labels.two {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 3.1%;
+  }
+
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-muted);
+    max-width: 74ch;
+  }
+
+  @media (max-width: 30rem) {
+    .labels {
+      font-size: var(--text-xs);
+    }
+  }
+</style>

@@ -20,6 +20,9 @@ import { paper } from "../../data/research";
           <span class="pill">{paper.status}</span>
           <span class="venue">{paper.venue}</span>
         </p>
+        <p class="more">
+          <a href="/research/cvmp2026/">Project page: paper, video, BibTeX</a>
+        </p>
         <Image
           class="figure"
           src={figure1}
@@ -79,6 +82,10 @@ import { paper } from "../../data/research";
   .venue {
     font-size: var(--text-sm);
     color: var(--ink-muted);
+  }
+
+  .more {
+    font-size: var(--text-sm);
   }
 
   .figure {
