@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import figure1 from "../../assets/research/cvmp-figure-1.png";
 import { paper } from "../../data/research";
+import { site } from "../../data/site";
 
 const doi = "https://doi.org/10.1145/3828644.3857006";
 
@@ -33,6 +34,8 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
       </p>
       <p class="links">
         <a class="button" href={doi}>Paper (ACM Digital Library)</a>
+        <a class="button ghost" href={site.links.linkedin}>LinkedIn</a>
+        <a class="button ghost" href={site.links.github}>GitHub</a>
         <a href="#bibtex">BibTeX</a>
       </p>
     </header>
@@ -89,11 +92,6 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
           preload="metadata"
           aria-label="Four synchronised crops of a path-traced T-Rex head: noisy input, Intel OIDN, NVIDIA OptiX and our method."
         ></video>
-        <figcaption>
-          T-Rex, 16 spp. In this clip all three denoisers also receive albedo
-          and normals, and along the silhouette our result is blended with our
-          single-frame model.
-        </figcaption>
       </figure>
 
       <figure>
@@ -171,6 +169,17 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   .button:hover {
     background: var(--accent-hover);
     color: var(--paper);
+  }
+
+  .button.ghost {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .button.ghost:hover {
+    background: var(--accent-faint);
+    color: var(--accent-hover);
   }
 
   .figure {
