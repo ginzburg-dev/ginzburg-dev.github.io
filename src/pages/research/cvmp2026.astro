@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { paper } from "../../data/research";
+import method from "../../assets/research/cvmp-method.png";
 import { site } from "../../data/site";
 
 const doi = "https://doi.org/10.1145/3828644.3857006";
@@ -39,24 +40,7 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
       </p>
     </header>
 
-    <Image
-      class="figure"
-      src={paper.figure}
-      alt={paper.figureAlt}
-      widths={[720, 1200, 1800]}
-      sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
-      quality={90}
-    />
-
-    <section class="text">
-      <h2>Abstract</h2>
-      {paper.abstract.map((paragraph) => <p>{paragraph}</p>)}
-    </section>
-
-    <section class="clips">
-      <h2>Video</h2>
-
-      <figure>
+    <figure>
         <div class="labels four" aria-hidden="true">
           <span>Noisy input</span>
           <span>Intel OIDN</span>
@@ -74,7 +58,70 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
           preload="metadata"
           aria-label="Four synchronised crops of a path-traced T-Rex head: noisy input, Intel OIDN, NVIDIA OptiX and our method."
         ></video>
+    </figure>
+
+    <section class="part">
+      <h2>The problem</h2>
+      <p>
+        Path-traced animation at low sample counts is noisy. Denoising each
+        frame on its own leaves residual errors that change from frame to frame
+        and show up as flicker. Reusing pixels from neighbouring frames makes
+        the result steadier, but where objects move fast, surfaces are revealed
+        or alignment fails, the borrowed pixels leave ghosts.
+      </p>
+      <figure>
+        <div class="labels two wide-gap" aria-hidden="true">
+          <span>Noisy input</span>
+          <span>Average of 5 frames, no alignment</span>
+        </div>
+        <video
+          src="/figures/cvmp2026/ghosting.mp4?v=5"
+          poster="/figures/cvmp2026/ghosting.jpg?v=5"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          aria-label="A kitchen shot: the noisy input on the left, and on the right a plain average of five frames, where the moving hand and spatula leave ghost trails."
+        ></video>
       </figure>
+    </section>
+
+    <section class="part">
+      <h2>Method</h2>
+      <p>
+        Our denoiser blends five aligned frames with per-pixel weights from a
+        small network. To judge which neighbours to trust, the network looks at
+        frame differences computed after a frozen spatial pre-filter, so it sees
+        real mismatch instead of Monte Carlo noise. The weights are applied to
+        the original noisy frames, and a refiner cleans up the blend.
+      </p>
+      <Image
+        class="figure"
+        src={method}
+        alt="Method diagram from the paper: noisy frames are pre-filtered, aligned with shared optical flow, compared in a frame-difference block, weighted by a temporal weight predictor, blended and refined."
+        widths={[720, 1200, 1800, 2448]}
+        sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
+        quality={90}
+      />
+    </section>
+
+    <section class="part">
+      <h2>Results</h2>
+      <p>
+        On six production test sequences, pre-filtered differences raise PSNR by
+        0.69 dB and temporal PSNR by 0.58 dB over raw differences, with gains in
+        both on every sequence.
+      </p>
+      <Image
+        class="figure"
+        src={paper.figure}
+        alt={paper.figureAlt}
+        widths={[720, 1200, 1800]}
+        sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
+        quality={90}
+      />
 
       <figure>
         <div class="labels two" aria-hidden="true">
@@ -221,14 +268,24 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
     margin-top: var(--space-4);
   }
 
-  .clips {
+  .part {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  .clips h2 {
+  .part h2 {
     margin-bottom: 0;
+    font-size: var(--text-2xl);
+    letter-spacing: var(--tracking-tight);
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  .part > p {
+    max-width: 68ch;
+    font-size: var(--text-lg);
+    color: var(--ink-muted);
   }
 
   figure {
@@ -258,6 +315,10 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
   .labels.two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 3.1%;
+  }
+
+  .labels.two.wide-gap {
+    column-gap: 2.2%;
   }
 
   figcaption {

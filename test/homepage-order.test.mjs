@@ -97,18 +97,19 @@ test("the Research page lists papers as cards linking to their own pages", async
   assert.match(research, /href="\/research\/cvmp2026\/"/);
 });
 
-test("the CVMP 2026 paper page carries the abstract and the DOI", async () => {
+test("the CVMP 2026 paper page has the DOI, the three parts and BibTeX", async () => {
   const page = await readFile(
     new URL("../dist/research/cvmp2026/index.html", import.meta.url),
     "utf8",
   );
 
   assert.match(page, /doi\.org\/10\.1145\/3828644\.3857006/);
-  assert.match(
-    page,
-    /Monte Carlo rendering at limited sample counts leaves image sequences noisy/,
-  );
-  assert.match(page, /Pre-filtered achieves the highest mean PSNR and temporal PSNR/);
+  const problem = page.indexOf(">The problem<");
+  const method = page.indexOf(">Method<");
+  const results = page.indexOf(">Results<");
+  assert.ok(problem > -1 && problem < method && method < results, "problem, method, results in order");
+  assert.match(page, /Figure 1 from the paper/);
+  assert.match(page, /@inproceedings\{ginzburg2026prefiltered/);
 });
 
 test("home page and talks link straight to the CVMP 2026 paper page", async () => {
