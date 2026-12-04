@@ -40,6 +40,15 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
       </p>
     </header>
 
+    <Image
+      class="figure"
+      src={paper.figure}
+      alt={paper.figureAlt}
+      widths={[720, 1200, 1800]}
+      sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
+      quality={90}
+    />
+
     <figure>
         <div class="labels four" aria-hidden="true">
           <span>Noisy input</span>
@@ -69,23 +78,6 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
         the result steadier, but where objects move fast, surfaces are revealed
         or alignment fails, the borrowed pixels leave ghosts.
       </p>
-      <figure>
-        <div class="labels two wide-gap" aria-hidden="true">
-          <span>Noisy input</span>
-          <span>Average of 5 frames, no alignment</span>
-        </div>
-        <video
-          src="/figures/cvmp2026/ghosting.mp4?v=5"
-          poster="/figures/cvmp2026/ghosting.jpg?v=5"
-          autoplay
-          muted
-          loop
-          playsinline
-          controls
-          preload="metadata"
-          aria-label="A kitchen shot: the noisy input on the left, and on the right a plain average of five frames, where the moving hand and spatula leave ghost trails."
-        ></video>
-      </figure>
     </section>
 
     <section class="part">
@@ -114,14 +106,6 @@ const bibtex = `@inproceedings{ginzburg2026prefiltered,
         0.69 dB and temporal PSNR by 0.58 dB over raw differences, with gains in
         both on every sequence.
       </p>
-      <Image
-        class="figure"
-        src={paper.figure}
-        alt={paper.figureAlt}
-        widths={[720, 1200, 1800]}
-        sizes="(min-width: 1120px) 1040px, calc(100vw - 2rem)"
-        quality={90}
-      />
 
       <figure>
         <div class="labels two" aria-hidden="true">
